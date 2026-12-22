@@ -1,0 +1,154 @@
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    color: #fff;
+}
+
+body {
+    font-family: 'Segoe UI', 'Trebuchet MS', sans-serif;
+}
+
+.app {
+    background-image: url('./assets/cold-bg.jpg');
+    background-size: cover;
+    background-position: bottom;
+}
+
+.app.warm {
+    background-image: url('./assets/warm-bg.jpg');
+}
+
+main {
+    height: 100vh;
+    background: linear-gradient(to bottom, rgba(15, 23, 42, 0.3), rgba(15, 23, 42, 0.85));
+    padding: 25px;
+}
+
+.search-box {
+    width: 100%;
+    margin: 0 auto 75px;
+}
+
+.searchbar {
+    display: block;
+    width: 340px;
+    max-width: 100%;
+    padding: 15px 22px;
+    border: 1px solid rgba(255, 255, 255, 0.12);
+    margin: 0 auto;
+    outline: none;
+    background: rgba(0, 0, 0, 0.45);
+    border-radius: 25px;
+    box-shadow: 0 6px 20px rgba(0, 0, 0, 0.25);
+    color: #fff;
+    font-family: inherit;
+    font-size: 20px;
+    transition: background 0.25s ease, border-color 0.25s ease, box-shadow 0.25s ease;
+}
+
+.searchbar::placeholder {
+    color: rgba(255, 255, 255, 0.55);
+    font-style: italic;
+    letter-spacing: 1px;
+    transition: color 0.25s ease;
+}
+
+.searchbar:focus {
+    background: rgba(0, 0, 0, 0.6);
+    border-color: rgba(56, 189, 248, 0.8);
+    box-shadow: 0 0 0 3px rgba(56, 189, 248, 0.25), 0 8px 24px rgba(0, 0, 0, 0.35);
+}
+
+.searchbar:focus::placeholder {
+    color: rgba(255, 255, 255, 0.3);
+}
+
+.location-box .location {
+    color: #fff;
+    font-family: 'Segoe UI', 'Trebuchet MS', sans-serif;
+    font-size: 32px;
+    font-weight: 500;
+    text-align: center;
+    text-shadow: 3px 3px rgba(50, 50, 70, 0.5);
+}
+
+.location-box .date {
+    color: #fff;
+    font-family: 'Segoe UI', 'Trebuchet MS', sans-serif;
+    font-size: 20px;
+    font-weight: 500;
+    font-style: normal;
+    text-align: center;
+    text-shadow: 2px 2px rgba(50, 50, 70, 0.5);
+}
+
+.weather-box {
+    text-align: center;
+}
+
+.weather-box .temp {
+    display: inline-block;
+    margin-block: 30px;
+    background-color: rgba(255, 255, 255, 0.18);
+    -webkit-backdrop-filter: blur(10px);
+    backdrop-filter: blur(10px);
+    border-radius: 16px;
+    padding: 15px 25px;
+    font-size: 84px;
+    font-weight: 900;
+    text-shadow: 3px 6px rgba(50, 50, 70, 0.5);
+    box-shadow: 3px 6px rgba(50, 50, 70, 0.2);
+}
+
+.weather-box .weather {
+    font-family: 'Segoe UI', 'Trebuchet MS', sans-serif;
+    font-size: 48px;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 2px;
+    text-shadow: 3px 3px rgba(50, 50, 70, 0.5);
+}
+
+/* Лоадер: двойное кольцо (внешнее и внутреннее вращаются в разные стороны) */
+.loader {
+    position: relative;
+    display: block;
+    width: 64px;
+    height: 64px;
+    margin: 0 auto;
+    border-radius: 50%;
+    border: 4px solid rgba(56, 189, 248, 0.15);
+    border-top-color: #38bdf8;
+    box-shadow: 0 0 18px rgba(56, 189, 248, 0.35);
+    animation: ring-outer 1.2s cubic-bezier(0.5, 0, 0.5, 1) infinite;
+}
+
+.loader::before {
+    content: "";
+    position: absolute;
+    inset: 8px;
+    box-sizing: border-box;
+    border-radius: 50%;
+    border: 4px solid rgba(129, 140, 248, 0.15);
+    border-bottom-color: #818cf8;
+    animation: ring-inner 0.7s linear infinite;
+}
+
+@keyframes ring-outer {
+    0% {
+        transform: rotate(0deg);
+    }
+    100% {
+        transform: rotate(360deg);
+    }
+}
+
+@keyframes ring-inner {
+    0% {
+        transform: rotate(0deg);
+    }
+    100% {
+        transform: rotate(-360deg);
+    }
+}
